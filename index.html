@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Laporan KASMILI-BMB</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0f172a">
+<link rel="stylesheet" href="styles.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/gitbrent/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body data-theme="dark">
+<header>
+  <div>
+    <h1>PIT KASMILI-BMB</h1>
+    <p>PT. Indomarta Multi Mining • IUP OP</p>
+  </div>
+  <select id="themeSelect" onchange="setTheme(this.value)">
+    <option value="dark">Tema Gelap</option>
+    <option value="light">Tema Terang</option>
+    <option value="mining">Tema Tambang</option>
+    <option value="blue">Tema Biru</option>
+  </select>
+</header>
+
+<main>
+  <section class="card">
+    <h2>Input Laporan Bulanan</h2>
+    <div class="grid">
+      <label>Periode <input id="periode" value="November 2026"></label>
+      <label>Batubara (MT) <input id="batubara" type="number" value="10088.32"></label>
+      <label>Overburden (BCM) <input id="ob" type="number" value="35746.97"></label>
+      <label>Ritase <input id="ritase" type="number" value="333"></label>
+      <label>BBM (Liter) <input id="bbm" type="number" value="26000"></label>
+      <label>Tujuan <input id="tujuan" value="Stockpile IBMS"></label>
+    </div>
+    <button onclick="hitung()">Hitung & Simpan</button>
+  </section>
+
+  <section class="kpi">
+    <div class="kpi-box"><span>Batubara</span><b id="kBatubara">-</b><small>MT</small></div>
+    <div class="kpi-box"><span>Overburden</span><b id="kOB">-</b><small>BCM</small></div>
+    <div class="kpi-box"><span>Stripping Ratio</span><b id="kSR">-</b></div>
+    <div class="kpi-box"><span>BBM / BCM</span><b id="kBBM1">-</b></div>
+    <div class="kpi-box"><span>BBM / MT</span><b id="kBBM2">-</b></div>
+    <div class="kpi-box"><span>Rata-rata / Ritase</span><b id="kRit">-</b></div>
+  </section>
+
+  <section class="card"><canvas id="chartProduksi"></canvas></section>
+
+  <section class="card export">
+    <h2>Export Laporan</h2>
+    <button onclick="exportExcel()">Export ke Excel (.xlsx)</button>
+    <button onclick="exportPPTX()">Export ke PPTX</button>
+    <button onclick="exportPDF()">Export ke PDF</button>
+    <button onclick="window.print()">Print / Simpan PDF (Browser)</button>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
